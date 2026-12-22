@@ -80,6 +80,28 @@
     .tok-com { color: #8b949e; font-style: italic; }    /* Comments */
     .tok-meta { color: #3fb950; }                       /* BlueprintReadOnly, EditDefaultsOnly */
   </style>
+
+<style id="polish-a-overrides">
+  /* Option A quick polish — local preview only */
+  .text-ue-muted{color:#b8c4d1 !important}
+  p.text-sm, li.text-sm{font-size:.95rem;line-height:1.65}
+  p.font-mono, li.font-mono{font-family:'Inter',sans-serif !important}
+  .stack-chips span{color:#c9d6e2 !important;border-color:#3a4656 !important;background:#141b24 !important}
+  .filter-bar{flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+  .filter-bar .filter-btn{white-space:nowrap;flex:0 0 auto}
+  .hero-text-link{background:transparent !important;border-color:transparent !important;padding-left:.25rem !important;padding-right:.25rem !important;color:#b8c4d1 !important;text-decoration:underline;text-underline-offset:4px}
+  .hero-text-link:hover{color:#e6edf3 !important}
+  pre{overflow-x:auto !important;scrollbar-width:thin;padding-bottom:.85rem !important;
+      background-image:linear-gradient(to right,transparent 92%,rgba(121,192,255,.18)) !important;
+      background-attachment:local !important}
+  pre::-webkit-scrollbar{height:8px}
+  pre::-webkit-scrollbar-thumb{background:#3a4656;border-radius:4px}
+  #foundations .grid, #certifications .grid{align-items:start !important}
+  #foundations article, #certifications .grid>div{justify-content:flex-start !important;height:auto !important}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
 </head>
 <body class="antialiased selection:bg-ue-blue/30 selection:text-ue-cyan">
 
@@ -144,7 +166,7 @@
               <span>Resume / CV</span>
             </button>
 
-            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ue-panel hover:bg-ue-elevated text-ue-text border border-ue-border text-sm font-mono transition-colors group">
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm transition-colors group hero-text-link">
               <svg class="w-4 h-4 text-ue-muted group-hover:text-ue-emerald transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
               <span id="hero-email-text">mohamed84ahmed61@gmail.com</span>
             </button>
@@ -172,7 +194,7 @@
       <!-- Core Tech Stack Badges -->
       <div class="mt-12 pt-8 border-t border-ue-border/70">
         <div class="text-xs font-mono uppercase tracking-wider text-ue-muted mb-3">Core Engineering Stack</div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 stack-chips">
           <span class="px-3 py-1.5 rounded-md bg-ue-panel border border-ue-border text-xs font-mono text-ue-cyan">Unreal Engine 4 / 5</span>
           <span class="px-3 py-1.5 rounded-md bg-ue-panel border border-ue-border text-xs font-mono text-ue-text">C++ / OOP / Data Structures</span>
           <span class="px-3 py-1.5 rounded-md bg-ue-panel border border-ue-border text-xs font-mono text-ue-blue">Blueprints & UMG UI Design</span>
@@ -196,7 +218,7 @@
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap gap-2 bg-ue-panel p-1.5 rounded-xl border border-ue-border self-start">
+      <div class="flex flex-wrap gap-2 bg-ue-panel p-1.5 rounded-xl border border-ue-border self-start filter-bar">
         <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-ue-blue text-white">
           All Systems (4)
         </button>
@@ -409,8 +431,26 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="contact" class="border-t border-ue-border bg-ue-bg py-12">
+  
+  <!-- Contact closing section (Option A polish) -->
+  <section id="contact" class="border-t border-ue-border bg-ue-bg py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-ue-panel border border-ue-border p-6 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-bold text-ue-text">Let&rsquo;s build gameplay systems together</h2>
+          <p class="text-sm text-ue-muted mt-2">Available for Gameplay / Systems Engineering roles. The fastest way to reach me is email or LinkedIn.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button onclick="copyEmail()" class="px-5 py-3 rounded-lg bg-ue-blue hover:bg-ue-cyan text-white text-sm font-semibold transition-colors">Copy my email</button>
+          <a href="https://www.linkedin.com/in/mohamed-ahmed-183482194" target="_blank" rel="noopener" class="px-5 py-3 rounded-lg bg-ue-elevated hover:bg-ue-panel text-ue-text border border-ue-border text-sm font-medium transition-colors">LinkedIn</a>
+          <a href="https://github.com/medoAhmed7" target="_blank" rel="noopener" class="px-5 py-3 rounded-lg bg-ue-elevated hover:bg-ue-panel text-ue-text border border-ue-border text-sm font-medium transition-colors">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+  <footer class="border-t border-ue-border bg-ue-bg py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <div class="font-semibold text-ue-text" id="footer-name">Mohamed Ahmed</div>
@@ -519,6 +559,58 @@
       <div class="px-5 py-3 border-t border-ue-border bg-ue-bg/50 rounded-b-2xl flex items-center justify-between gap-3">
         <span class="text-xs text-ue-muted">Streaming from Google Drive — press Play inside the player.</span>
         <a id="video-external-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ue-cyan hover:underline shrink-0">Open in Drive</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Portfolio Drawer / Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
+    <div class="bg-ue-panel border-l border-ue-border w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-ue-border flex items-center justify-between">
+        <div>
+          <h3 class="font-semibold text-sm text-ue-text">Customize Your Portfolio</h3>
+          <p class="text-xs text-ue-muted mt-0.5">Update your info live and export your standalone HTML file.</p>
+        </div>
+        <button onclick="closeCustomizeModal()" class="text-ue-muted hover:text-ue-text p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">Full Name / Handle</label>
+          <input id="input-name" type="text" value="Mohamed Ahmed" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue" />
+        </div>
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">Target Role Title</label>
+          <input id="input-role" type="text" value="Unreal Engine Developer (C++ & Blueprints)" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue" />
+        </div>
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">Bio / Engineering Summary</label>
+          <textarea id="input-bio" rows="3" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue">Creative and passionate Unreal Engine developer with 2 years of experience creating immersive games across genres and platforms. Proficient in C++, Blueprints, character physics, animation, and UI design—based in Giza, Egypt.</textarea>
+        </div>
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">Email Address</label>
+          <input id="input-email" type="email" value="mohamed84ahmed61@gmail.com" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue" />
+        </div>
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">GitHub URL</label>
+          <input id="input-github" type="url" value="https://github.com/medoAhmed7" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue" />
+        </div>
+        <div>
+          <label class="block font-mono text-ue-muted mb-1.5">LinkedIn URL</label>
+          <input id="input-linkedin" type="url" value="https://www.linkedin.com/in/mohamed-ahmed-183482194" class="w-full px-3 py-2 rounded-lg bg-ue-bg border border-ue-border text-ue-text focus:outline-none focus:border-ue-blue" />
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-ue-border bg-ue-bg/60 space-y-2.5">
+        <button onclick="applyCustomizations()" class="w-full py-2.5 px-4 rounded-lg bg-ue-blue hover:bg-ue-blueHover text-white font-medium text-xs transition-colors">
+          Apply Changes Live
+        </button>
+        <button onclick="exportUpdatedHTML()" class="w-full py-2.5 px-4 rounded-lg bg-ue-panel hover:bg-ue-elevated border border-ue-border text-ue-cyan font-mono text-xs transition-colors flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          <span>Download Personalized index.html</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1471,6 +1563,84 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.getElementById('video-frame').src = '';
+    }
+
+    function openCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyCustomizations() {
+      const name = document.getElementById('input-name').value.trim() || 'Mohamed Ahmed';
+      const role = document.getElementById('input-role').value.trim() || 'Unreal Engine Developer (C++ & Blueprints)';
+      const bio = document.getElementById('input-bio').value.trim();
+      const email = document.getElementById('input-email').value.trim() || 'mohamed84ahmed61@gmail.com';
+      const github = document.getElementById('input-github').value.trim() || 'https://github.com/medoAhmed7';
+      const linkedin = document.getElementById('input-linkedin').value.trim() || 'https://www.linkedin.com/in/mohamed-ahmed-183482194';
+
+      // Compute initials for navbar monogram
+      const initials = name
+        .split(/\s+/)
+        .map(part => part[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 3) || 'MA';
+
+      document.title = `${name} — ${role}`;
+      document.getElementById('nav-monogram').innerText = initials;
+      document.getElementById('nav-name').innerText = name;
+      document.getElementById('hero-name').innerText = name;
+      document.getElementById('hero-role').innerText = role;
+      if (bio) {
+        document.getElementById('hero-bio').innerText = bio;
+      }
+      document.getElementById('hero-email-text').innerText = email;
+      document.getElementById('footer-name').innerText = name;
+      document.getElementById('footer-copyright-name').innerText = name;
+      document.getElementById('footer-email').innerText = email;
+      document.getElementById('resume-name').innerText = name;
+      document.getElementById('resume-role').innerText = role;
+      document.getElementById('resume-email').innerText = email;
+
+      document.getElementById('link-github').href = github;
+      document.getElementById('footer-github').href = github;
+      document.getElementById('link-linkedin').href = linkedin;
+      document.getElementById('footer-linkedin').href = linkedin;
+
+      closeCustomizeModal();
+      showToast('Portfolio updated live!');
+    }
+
+    function exportUpdatedHTML() {
+      applyCustomizations();
+
+      // Sync current form values into DOM attributes before serializing
+      ['input-name', 'input-role', 'input-email', 'input-github', 'input-linkedin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('value', el.value);
+      });
+      const bioEl = document.getElementById('input-bio');
+      if (bioEl) bioEl.textContent = bioEl.value;
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Downloaded personalized index.html!');
     }
 
     // Initialize portfolio view on load
