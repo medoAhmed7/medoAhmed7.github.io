@@ -232,7 +232,7 @@
           GAS Combat Architecture
         </button>
         <button onclick="filterProjects('holdout')" data-filter="holdout" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
-          Holdout Protocol
+          The Besieged Zone
         </button>
       </div>
     </div>
@@ -1099,24 +1099,37 @@
       {
         id: 'holdout-protocol',
         category: 'holdout',
-        categoryLabel: 'New Project • Tactical Coop Prototype',
+        categoryLabel: 'Pre-Alpha • Tactical Co-op Prototype • Status updated 2026-12-25',
         badgeColor: 'text-ue-cyan border-ue-cyan/30 bg-ue-cyan/10',
-        title: 'HOLDOUT PROTOCOL — Tactical Coop Campaign Prototype',
-        subtitle: 'Server-Authoritative GAS, Comms-Relay Campaign, Safe Passage Extraction & Vacuum-Window Defense',
-        summary: 'A new Unreal Engine 5.7 C++/Blueprint project built as a separate prototype from the GAS combat architecture above: two-player Listen Server co-op, a data-driven 12-node communications campaign, captive rescue states, tunnel traversal, squad AI orders, and a server-owned mission result replicated through GameState.',
+        title: 'THE BESIEGED ZONE (Holdout Protocol) — Tactical Co-op Campaign Prototype',
+        subtitle: 'Server-Authoritative GAS, Comms-Relay Campaign, Safe Passage Extraction, Vacuum-Window Defense & Bilingual Arabic/English HUD',
+        summary: 'An Unreal Engine 5.7 C++/Blueprint 1–2 player co-op asymmetric-warfare prototype (Pre-Alpha): Listen Server co-op, a data-driven 12-node communications campaign, protectee/prisoner states, tunnel traversal, squad AI orders, a server-owned mission result replicated through GameState, and a bilingual Arabic/English HUD with RTL layout tied to live game state.',
+        statusUpdate: {
+          date: '2026-12-25',
+          proven: [
+            'Internal human playtest completed the full loop through Victory (2026-12-19).',
+            'Arabic/English HUD (RTL layout, L to toggle) verified in a Shipping build.',
+            'Two-device test on a working second screen (2026-12-24): Players 2/2 held, the relay E interaction showed on the other device, the mission progressed through comms cut into the vacuum window, and the R restart reached both sides after defeat.'
+          ],
+          notYet: [
+            'No full co-op run to Victory on both screens yet.',
+            'Internet / NAT play not tested yet; no external-player playtest yet.',
+            'Specialist ethics review (internal gate D-011) is not approved yet; production art, audio and UI polish remain open. This is a Pre-Alpha technical prototype, not a publishable product.'
+          ]
+        },
         metrics: [
-          { label: 'Engine', value: 'UE 5.7', desc: 'C++ gameplay module, packaged Shipping builds verified' },
-          { label: 'Co-op', value: '2 Players', desc: 'Listen Server with server-validated interactions & damage' },
-          { label: 'Campaign', value: '12 Comms Nodes', desc: '8 required + 4 optional, loaded from Content/Data/CampaignNodes.json' }
+          { label: 'Engine / Stage', value: 'UE 5.7 • Pre-Alpha', desc: 'C++ gameplay module; internal full loop to Victory on 2026-12-19' },
+          { label: 'Co-op (partial)', value: '2 Devices Tested', desc: '2026-12-24: 2/2 on two screens, relay interaction synced — full two-screen Victory not yet done' },
+          { label: 'HUD', value: 'Arabic / English RTL', desc: 'Objective, comms status, protectee count & vacuum-window countdown from live game state' }
         ],
         viewport: {
           gameplayTitle: 'Gameplay HUD — Safe Passage Slice (Lvl_SafePassage_Test)',
           debugTitle: 'Siege Automation & Session Diagnostics',
           gameplayStats: [
-            { k: 'Mission Loop', v: 'Activate Passage Relay (E) → reach Zone_Exit → Succeeded' },
-            { k: 'Campaign', v: 'Comms ceiling 90 → opening strike 20 → node quota 5/8' },
-            { k: 'Replicated State', v: 'MissionState, campaign phase & outcome via ASiegeGameState' },
-            { k: 'Retry', v: 'Press R — health, objective, enemy, tags & mission state reset together' }
+            { k: 'Full Loop (internal)', v: 'Completed through Victory in an internal human playtest — 2026-12-19' },
+            { k: 'Two Devices (2026-12-24)', v: 'Players 2/2 on a working second screen; relay E effect synced, comms cut → vacuum window, R restart reached both sides' },
+            { k: 'Bilingual HUD', v: 'Arabic/English toggle (L) with shaped RTL text, verified in Shipping' },
+            { k: 'Not Yet Proven', v: 'Full two-screen co-op Victory, Internet/NAT play, and external-player playtest' }
           ],
           debugStats: [
             { k: 'AttributeSet', v: 'USiegeAttributeSet — Health/MaxHealth replicated & clamped, death fires once' },
@@ -1215,7 +1228,8 @@
           bpNotes: [
             'Comms node capacities and campaign quotas are loaded from Content/Data/CampaignNodes.json and validated at runtime (unique NodeId, Capacity > 0), so campaign tuning does not require recompiling gameplay code.',
             'Interactions run only through the server-validated UGA_Interact path: invalid, out-of-range, blocked, or dead targets are rejected before any mission state changes.',
-            'Mission success/failure is decided once by the server GameMode and replicated via ASiegeGameState; retry (R) resets health, objective, enemy, and tags together.'
+            'Mission success/failure is decided once by the server GameMode and replicated via ASiegeGameState; retry (R) resets health, objective, enemy, and tags together.',
+            'Honest status (2026-12-25): Pre-Alpha. Specialist ethics review (D-011) is not approved yet, and production content/art/audio/UI polish, a full two-screen Victory run, Internet/NAT testing and an external-player playtest are still open.'
           ]
         }
       }
@@ -1274,6 +1288,24 @@
               <h3 class="text-xl sm:text-2xl font-bold text-ue-text">${project.title}</h3>
               <p class="text-sm font-medium text-ue-cyan mt-1">${project.subtitle}</p>
               <p class="text-sm text-ue-muted mt-3 leading-relaxed max-w-4xl">${project.summary}</p>
+              ${project.statusUpdate ? `
+              <div class="mt-5 p-4 rounded-xl bg-ue-bg/80 border border-ue-border max-w-4xl">
+                <div class="text-xs font-mono font-semibold text-ue-cyan">STATUS UPDATE — ${project.statusUpdate.date}</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                  <div>
+                    <div class="text-xs font-mono text-ue-emerald">PROVEN</div>
+                    <ul class="mt-2 space-y-1.5 text-xs text-ue-muted leading-relaxed list-disc pl-4">
+                      ${project.statusUpdate.proven.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono text-ue-cyan">NOT YET PROVEN</div>
+                    <ul class="mt-2 space-y-1.5 text-xs text-ue-muted leading-relaxed list-disc pl-4">
+                      ${project.statusUpdate.notYet.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>` : ''}
 
               <!-- Key Engineering Metrics -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
