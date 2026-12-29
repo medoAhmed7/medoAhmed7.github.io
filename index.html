@@ -220,7 +220,7 @@
       <!-- Category Filter Tabs -->
       <div class="flex flex-wrap gap-2 bg-ue-panel p-1.5 rounded-xl border border-ue-border self-start filter-bar">
         <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-ue-blue text-white">
-          All Systems (4)
+          All Systems (5)
         </button>
         <button onclick="filterProjects('movement')" data-filter="movement" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
           4D Gravity Movement
@@ -233,6 +233,9 @@
         </button>
         <button onclick="filterProjects('holdout')" data-filter="holdout" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
           The Besieged Zone
+        </button>
+        <button onclick="filterProjects('mamarrat')" data-filter="mamarrat" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
+          Mamarrat 2D
         </button>
       </div>
     </div>
@@ -1099,17 +1102,20 @@
       {
         id: 'holdout-protocol',
         category: 'holdout',
-        categoryLabel: 'Pre-Alpha • Tactical Co-op Prototype • Status updated 2026-12-25',
+        categoryLabel: 'Pre-Alpha • Tactical Co-op Prototype • Status updated 2026-12-29',
         badgeColor: 'text-ue-cyan border-ue-cyan/30 bg-ue-cyan/10',
         title: 'THE BESIEGED ZONE (Holdout Protocol) — Tactical Co-op Campaign Prototype',
         subtitle: 'Server-Authoritative GAS, Comms-Relay Campaign, Safe Passage Extraction, Vacuum-Window Defense & Bilingual Arabic/English HUD',
         summary: 'An Unreal Engine 5.7 C++/Blueprint 1–2 player co-op asymmetric-warfare prototype (Pre-Alpha): Listen Server co-op, a data-driven 12-node communications campaign, protectee/prisoner states, tunnel traversal, squad AI orders, a server-owned mission result replicated through GameState, and a bilingual Arabic/English HUD with RTL layout tied to live game state.',
         statusUpdate: {
-          date: '2026-12-25',
+          date: '2026-12-29',
           proven: [
             'Internal human playtest completed the full loop through Victory (2026-12-19).',
             'Arabic/English HUD (RTL layout, L to toggle) verified in a Shipping build.',
-            'Two-device test on a working second screen (2026-12-24): Players 2/2 held, the relay E interaction showed on the other device, the mission progressed through comms cut into the vacuum window, and the R restart reached both sides after defeat.'
+            'Two-device test on a working second screen (2026-12-24): Players 2/2 held, the relay E interaction showed on the other device, the mission progressed through comms cut into the vacuum window, and the R restart reached both sides after defeat.',
+            'Played to Victory by the developer in a standalone fullscreen run (2026-12-28), after the Phase 2 target was moved out of solid geometry.',
+            'Bilingual toast fix proven in play (2026-12-28): switching language mid-toast re-localizes it immediately; the Arabic HUD, vacuum-secured banner and campaign line were screenshot-verified.',
+            'Updated Shipping package built and performance-gated (2026-12-28).'
           ],
           notYet: [
             'No full co-op run to Victory on both screens yet.',
@@ -1229,7 +1235,78 @@
             'Comms node capacities and campaign quotas are loaded from Content/Data/CampaignNodes.json and validated at runtime (unique NodeId, Capacity > 0), so campaign tuning does not require recompiling gameplay code.',
             'Interactions run only through the server-validated UGA_Interact path: invalid, out-of-range, blocked, or dead targets are rejected before any mission state changes.',
             'Mission success/failure is decided once by the server GameMode and replicated via ASiegeGameState; retry (R) resets health, objective, enemy, and tags together.',
-            'Honest status (2026-12-25): Pre-Alpha. Specialist ethics review (D-011) is not approved yet, and production content/art/audio/UI polish, a full two-screen Victory run, Internet/NAT testing and an external-player playtest are still open.'
+            'Honest status (2026-12-29): Pre-Alpha. Specialist ethics review (D-011) is not approved yet, and production content/art/audio/UI polish, a full two-screen Victory run, Internet/NAT testing and an external-player playtest are still open.'
+          ]
+        }
+      },
+      {
+        id: 'mamarrat',
+        category: 'mamarrat',
+        categoryLabel: 'Complete Small Game • 2D Platformer • Status updated 2026-12-29',
+        badgeColor: 'text-ue-emerald border-ue-emerald/30 bg-ue-emerald/10',
+        title: 'Mamarrat (ممرات) — 2D Platformer in Unreal Engine 5.7',
+        subtitle: 'C++ & Paper2D: Coyote-Time Movement, Patrol Enemies, Moving Platforms, Pure Unit-Tested Game Rules',
+        summary: 'A small, complete 2D platformer built in C++ with Paper2D: run, jump, collect coins, stomp or dodge patrol enemies, ride moving platforms, and reach the goal. Game state (coins / lives / win / lose) lives in pure C++ rules with unit tests, and the sprites are generated programmatically — no external assets.',
+        statusUpdate: {
+          date: '2026-12-29',
+          proven: [
+            'Both levels completed in real play, proven with screenshots (2026-12-28): gap jumps, riding the moving platform, jumping both enemies in level two, reaching the goal — Level Complete.',
+            'Pure game-rules unit tests passing 22/22, including no damage after level completion.',
+            'Clean build; R restarts the level; Game Over freezes the player with retry text.'
+          ],
+          notYet: [
+            'One defect found in play — an enemy could still hit the player after Level Complete — is fixed in code and compiled; one final play confirmation is still pending, so it is not claimed as proven in play yet.',
+            'Repository is private for now, so no public source link yet.'
+          ]
+        },
+        metrics: [
+          { label: 'Engine / Scope', value: 'UE 5.7 • 2 Levels', desc: 'Small complete game, finished and proven in real play' },
+          { label: 'Rules Tests', value: '22/22 Passing', desc: 'Pure C++ rules: coins, lives, win, lose, post-win damage guard' },
+          { label: 'Assets', value: 'Generated Sprites', desc: 'Programmatically generated, no external assets' }
+        ],
+        viewport: {
+          gameplayTitle: 'Gameplay — Level 2 (Lvl_Mamarrat_02)',
+          debugTitle: 'Rules & QA Diagnostics',
+          gameplayStats: [
+            { k: 'Level 1', v: 'Completed in real play: both gaps, enemy, moving platform carrying the player, Level Complete, Level 2 opened' },
+            { k: 'Level 2', v: 'Completed in real play: horizontal moving platform ride, both enemies jumped, goal reached — Coins 8, Lives 3' },
+            { k: 'Movement', v: 'Coyote time, plane-constrained Paper2D motion, knockback + invulnerability' },
+            { k: 'Not Yet Proven', v: 'Post-win damage fix compiled; final play confirmation pending' }
+          ],
+          debugStats: [
+            { k: 'Rules', v: 'Pure C++ platformer rules, unit-tested 22/22' },
+            { k: 'Enemy AI', v: 'Patrol movement, stomp-vs-hurt resolution' },
+            { k: 'Platform', v: 'Moving platform carries the player across the gap' },
+            { k: 'QA Loop', v: 'Defects found in play fixed and re-proven with screenshots' }
+          ]
+        },
+        architecture: {
+          cppNodes: [
+            { id: 'mam-rules', name: 'PlatformerRules (Pure C++)', role: 'Coins / lives / win / lose state and the CanBeHurt guard that stops all damage after level completion or game over.', rationale: 'Pure rules are unit-testable without the editor: 22/22 tests pass.' },
+            { id: 'mam-char', name: 'MamarratCharacter', role: 'Plane-constrained Paper2D movement with coyote time, knockback and invulnerability.', rationale: 'Movement feel tuned in play, including platform riding.' },
+            { id: 'mam-enemy', name: 'PatrolEnemy', role: 'Patrol AI with stomp-vs-hurt resolution, gated by the same CanBeHurt rule.', rationale: 'One shared guard prevents post-win hits from every damage source.' }
+          ],
+          bpNodes: [
+            { id: 'mam-levels', name: 'Lvl_Mamarrat_01 / 02', role: 'Two hand-built levels: gaps, moving platforms, patrol enemies, coins and goal.', rationale: 'Both completed in real play and screenshot-proven.' },
+            { id: 'mam-hud', name: 'Canvas HUD', role: 'Coins, lives and Level Complete / Game Over text from live game state.', rationale: 'Minimal HUD that reflects the pure rules state.' }
+          ]
+        },
+        code: {
+          headerFilename: 'PlatformerRules.h',
+          header: `<span class="tok-com">// Pure rules: no damage once the run is decided</span>
+<span class="tok-kw">bool</span> <span class="tok-fn">CanBeHurt</span>() <span class="tok-kw">const</span>
+{
+    <span class="tok-kw">return</span> !bLevelComplete &amp;&amp; !bGameOver;
+}`,
+          cppFilename: 'PatrolEnemy.cpp',
+          cpp: `<span class="tok-com">// Enemy contact respects the same guard</span>
+<span class="tok-kw">if</span> (!State-&gt;<span class="tok-fn">CanBeHurt</span>())
+{
+    <span class="tok-kw">return</span>; <span class="tok-com">// already won or lost: no hit</span>
+}`,
+          bpNotes: [
+            'Both levels completed in real play (2026-12-28), proven with screenshots; rules tests 22/22.',
+            'Honest status (2026-12-29): the post-win damage fix is compiled, with one final play confirmation still pending. Repository is private for now.'
           ]
         }
       }
@@ -1241,7 +1318,7 @@
     let currentFilter = 'all';
     const projectStates = {};
 
-    const PROJECT_ORDER = ['holdout-protocol', 'gravity-shooter', 'jetpack-ability', 'gas-combat'];
+    const PROJECT_ORDER = ['holdout-protocol', 'mamarrat', 'gravity-shooter', 'jetpack-ability', 'gas-combat'];
     PROJECTS.sort((a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id));
 
     PROJECTS.forEach(p => {
