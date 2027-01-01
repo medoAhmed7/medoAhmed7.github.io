@@ -240,6 +240,9 @@
         <button onclick="filterProjects('mawjat')" data-filter="mawjat" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
           Mawjat Arena Shooter
         </button>
+        <button onclick="filterProjects('memory')" data-filter="memory" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-ue-muted hover:text-ue-text">
+          Memory Corridors
+        </button>
       </div>
     </div>
 
@@ -1382,6 +1385,76 @@
             'Honest status: repository is private for now; no public download yet.'
           ]
         }
+      },
+      {
+        id: 'memory-corridors',
+        category: 'memory',
+        categoryLabel: 'Complete Small Game \u2022 Card-Matching Memory \u2022 Status updated 2027-01-01',
+        badgeColor: 'text-ue-emerald border-ue-emerald/30 bg-ue-emerald/10',
+        title: 'Memory Corridors (\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u0645\u0631\u0627\u062a) \u2014 2D Card-Matching Game in Unreal Engine 5.7',
+        subtitle: 'C++ & UMG: 6 Levels, Star Rating, Saved Progress, Engine-Free Tested Rules',
+        summary: 'A card-matching memory game built in Unreal Engine 5.7 with C++ and UMG: flip corridor-themed cards, remember their positions, and match every pair before the timer runs out. Six levels grow from a 3x2 board to 6x4; winning earns stars, unlocks the next level, and saves your best stars and score per level.',
+        statusUpdate: {
+          date: '2027-01-01',
+          proven: [
+            'Logic tests 52/52; compiled in UE 5.7 (Editor and Game targets).',
+            'Level 2 won in PIE with card icons bound in code: Stars 3/3, Score 885.',
+            'Packaged Windows build produced and played outside the editor: menu, Level 1, matched pair with icons.'
+          ],
+          notYet: [
+            'Levels 3-6 are partial in-engine: dealt and flipped in PIE; full wins are proven by logic tests (perfect playthrough of all six), not yet by in-engine play.',
+            'Repository is private for now, so no public source link or download yet.'
+          ]
+        },
+        metrics: [
+          { label: 'Engine / Scope', value: 'UE 5.7 \u2022 Card-Matching', desc: 'Complete small game, editor and packaged-build verified' },
+          { label: 'Systems', value: '6 Levels \u2022 3x2 to 6x4', desc: 'Stars, timer, preview, saved best per level' },
+          { label: 'Proof', value: 'Tests 52/52', desc: 'Level 2 won in PIE, Stars 3/3, Score 885' }
+        ],
+        viewport: {
+          gameplayTitle: 'Gameplay \u2014 Level 2 Won, Stars 3/3',
+          debugTitle: 'Systems & QA Diagnostics',
+          gameplayStats: [
+            { k: 'Levels', v: 'Six levels from 3x2 to 6x4, unlocked in order with saved progress' },
+            { k: 'Rules', v: 'Preview on early levels, mismatch flip-back with input lock, time bonus' },
+            { k: 'Scoring', v: '100 per match, wrong pair costs 10 (never below 0), star rating by time and attempts' },
+            { k: 'Input', v: 'Mouse/tap to flip, Esc/P pause, R restart' }
+          ],
+          debugStats: [
+            { k: 'Core Rules', v: 'Engine-free MemoryRules.h: seeded deck, flip/match state machine, timer, stars' },
+            { k: 'Tests', v: 'Standalone C++ tests 52/52, including perfect playthrough of all six levels' },
+            { k: 'Icons', v: 'Card icons bound in code via ConstructorHelpers so they enter the cook' },
+            { k: 'Package', v: 'Packaged Windows build played outside the editor; Shipping config not yet tried' }
+          ]
+        },
+        architecture: {
+          cppNodes: [
+            { id: 'mem-rules', name: 'MemoryRules', role: 'Engine-free game rules: deck generation, flip/match/mismatch state machine, preview, pause, timer, scoring and stars.', rationale: 'Pure rules are unit-tested outside the engine, so gameplay logic is proven before UI.' },
+            { id: 'mem-board', name: 'MemoryBoardWidget', role: 'UMG board that deals cards, binds icons in code, and drives preview/flip timing from live state.', rationale: 'Hard references in the constructor make sure icons are cooked into the package.' },
+            { id: 'mem-save', name: 'MemorySaveGame', role: 'Saved best stars and score per level, merged so replaying never lowers your best.', rationale: 'Progress survives sessions and level unlocks stay honest.' }
+          ],
+          bpNodes: [
+            { id: 'mem-ui', name: 'UMG Screens', role: 'Menu, board, pause and result screens with stars from live game state.', rationale: 'The player always sees pairs, score, time and why they won or lost.' },
+            { id: 'mem-art', name: 'Card Art', role: 'Corridor-themed card icons and card back, generated and bound to symbols in code.', rationale: 'Readable symbols first; art serves the memory mechanic.' }
+          ]
+        },
+        code: {
+          headerFilename: 'MemoryRules.h',
+          header: `<span class="tok-com">// Engine-free rules, unit-tested standalone</span>
+<span class="tok-kw">struct</span> <span class="tok-fn">FMemoryRules</span>
+{
+    <span class="tok-com">// Seeded deck: each symbol exactly twice</span>
+    <span class="tok-kw">static</span> TArray&lt;<span class="tok-kw">int32</span>&gt; <span class="tok-fn">MakeDeck</span>(<span class="tok-kw">int32</span> Pairs, <span class="tok-kw">int32</span> Seed);
+};`,
+          cppFilename: 'MemoryBoardWidget.cpp',
+          cpp: `<span class="tok-com">// Icons bound in code so they enter the cook</span>
+<span class="tok-kw">static</span> ConstructorHelpers::FObjectFinder&lt;UTexture2D&gt;
+    CardBack(TEXT(<span class="tok-str">"/Game/Art/T_CardBack"</span>));`,
+          bpNotes: [
+            'Editor-verified 2027-01-01: Level 2 won in PIE (Stars 3/3, Score 885); packaged build played outside the editor.',
+            'Honest status: Levels 3-6 full wins proven by logic tests, partial in-engine; repository private, no public download yet.'
+          ]
+        }
       }
 
     ];
@@ -1392,7 +1465,7 @@
     let currentFilter = 'all';
     const projectStates = {};
 
-    const PROJECT_ORDER = ['holdout-protocol', 'mamarrat', 'mawjat', 'gravity-shooter', 'jetpack-ability', 'gas-combat'];
+    const PROJECT_ORDER = ['holdout-protocol', 'mamarrat', 'mawjat', 'memory-corridors', 'gravity-shooter', 'jetpack-ability', 'gas-combat'];
     PROJECTS.sort((a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id));
 
     PROJECTS.forEach(p => {
