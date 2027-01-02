@@ -404,7 +404,7 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-ue-purple font-semibold mt-0.5">[IWYU]</span>
-                <span>Include-What-You-Use discipline with forward declarations in `.h` headers, keeping incremental build times under 4 seconds.</span>
+                <span>Include-What-You-Use discipline with forward declarations in `.h` headers, keeping incremental builds fast.</span>
               </li>
             </ul>
           </div>
@@ -429,7 +429,7 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="font-mono text-ue-blue font-semibold mt-0.5">[Net Profiler]</span>
-                <span>Audited RPC frequency and quantized `FVector_NetQuantize` payloads to keep per-client bandwidth under 12 KB/s.</span>
+                <span>Audited RPC frequency and quantized `FVector_NetQuantize` payloads to keep per-client bandwidth low.</span>
               </li>
             </ul>
           </div>
@@ -969,8 +969,8 @@
         subtitle: 'Replicated C++ AttributeSets, Custom Execution Calculations, and Designer-Authored Combo Abilities',
         summary: 'A decoupled combat framework built on Unreal\'s Gameplay Ability System. Core damage formulas, state tags, and ability activation pipelines live in C++, while designers author combo windows, VFX cues, and hit reactions cleanly in Blueprints.',
         metrics: [
-          { label: 'Frame Time Saved', value: '-1.84 ms', desc: 'Event-driven socket sweep vs per-tick traces' },
-          { label: 'Heap Allocations', value: '0 B / hit', desc: 'Pre-allocated FGameplayEffectSpec handles' },
+          { label: 'Design', value: 'Event-Driven', desc: 'Socket sweep instead of per-tick traces' },
+          { label: 'Proof', value: '4/4 PASS', desc: 'GASArena tests: cost, cooldown, exec-calc damage' },
           { label: 'Architecture', value: 'Data-Driven', desc: 'GameplayTag-mapped Effects & Cues' }
         ],
         viewport: {
@@ -1463,7 +1463,7 @@
     let currentFilter = 'all';
     const projectStates = {};
 
-    const PROJECT_ORDER = ['holdout-protocol', 'mamarrat', 'mawjat', 'memory-corridors', 'gravity-shooter', 'jetpack-ability', 'gas-combat'];
+    const PROJECT_ORDER = ['gravity-shooter', 'jetpack-ability', 'holdout-protocol', 'mawjat', 'gas-combat', 'mamarrat', 'memory-corridors'];
     PROJECTS.sort((a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id));
 
     PROJECTS.forEach(p => {
@@ -1580,7 +1580,7 @@
               <!-- Simulated PIE / Unreal Insights Canvas -->
               <div class="relative rounded-xl border ${isDebug ? 'border-ue-emerald/50 bg-[#081210]' : 'border-ue-border bg-ue-bg'} p-5 ue-grid-bg overflow-hidden">
                 <div class="flex items-center justify-between text-[11px] font-mono text-ue-muted pb-3 mb-4 border-b border-ue-border/60">
-                  <span>[PIE: NetMode_Client1 | 120.0 FPS (8.33 ms)]</span>
+                  <span>[Unreal Engine 5.7]</span>
                   <span class="${isDebug ? 'text-ue-emerald' : 'text-ue-cyan'}">
                     ${isDebug ? 'SHOWFLAG.DEBUG = 1 (Unreal Insights Active)' : 'SHOWFLAG.GAME = 1'}
                   </span>
